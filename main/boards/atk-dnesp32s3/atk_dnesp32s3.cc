@@ -50,7 +50,7 @@ private:
     Button boot_button_;
     LcdDisplay* display_;
     XL9555* xl9555_;
-    Esp32Camera* camera_;
+    // Esp32Camera* camera_;
 
     void InitializeI2c() {
         // Initialize I2C peripheral
@@ -132,55 +132,55 @@ private:
 
     // 初始化摄像头：ov2640；
     // 根据正点原子官方示例参数
-    void InitializeCamera() {
-        xl9555_->SetOutputState(OV_PWDN_IO, 0); // PWDN=低 (上电)
-        xl9555_->SetOutputState(OV_RESET_IO, 0); // 确保复位
-        vTaskDelay(pdMS_TO_TICKS(50));           // 延长复位保持时间
-        xl9555_->SetOutputState(OV_RESET_IO, 1); // 释放复位
-        vTaskDelay(pdMS_TO_TICKS(50));           // 延长 50ms
+    // void InitializeCamera() {
+    //     xl9555_->SetOutputState(OV_PWDN_IO, 0); // PWDN=低 (上电)
+    //     xl9555_->SetOutputState(OV_RESET_IO, 0); // 确保复位
+    //     vTaskDelay(pdMS_TO_TICKS(50));           // 延长复位保持时间
+    //     xl9555_->SetOutputState(OV_RESET_IO, 1); // 释放复位
+    //     vTaskDelay(pdMS_TO_TICKS(50));           // 延长 50ms
 
-        static esp_cam_ctlr_dvp_pin_config_t dvp_pin_config = {
-            .data_width = CAM_CTLR_DATA_WIDTH_8,
-            .data_io = {
-                [0] = CAM_PIN_D0,
-                [1] = CAM_PIN_D1,
-                [2] = CAM_PIN_D2,
-                [3] = CAM_PIN_D3,
-                [4] = CAM_PIN_D4,
-                [5] = CAM_PIN_D5,
-                [6] = CAM_PIN_D6,
-                [7] = CAM_PIN_D7,
-            },
-            .vsync_io = CAM_PIN_VSYNC,
-            .de_io = CAM_PIN_HREF,
-            .pclk_io = CAM_PIN_PCLK,
-            .xclk_io = CAM_PIN_XCLK,
-        };
+    //     static esp_cam_ctlr_dvp_pin_config_t dvp_pin_config = {
+    //         .data_width = CAM_CTLR_DATA_WIDTH_8,
+    //         .data_io = {
+    //             [0] = CAM_PIN_D0,
+    //             [1] = CAM_PIN_D1,
+    //             [2] = CAM_PIN_D2,
+    //             [3] = CAM_PIN_D3,
+    //             [4] = CAM_PIN_D4,
+    //             [5] = CAM_PIN_D5,
+    //             [6] = CAM_PIN_D6,
+    //             [7] = CAM_PIN_D7,
+    //         },
+    //         .vsync_io = CAM_PIN_VSYNC,
+    //         .de_io = CAM_PIN_HREF,
+    //         .pclk_io = CAM_PIN_PCLK,
+    //         .xclk_io = CAM_PIN_XCLK,
+    //     };
 
-        esp_video_init_sccb_config_t sccb_config = {
-            .init_sccb = true,
-            .i2c_config = {
-                .port = 1,
-                .scl_pin = CAM_PIN_SIOC,
-                .sda_pin = CAM_PIN_SIOD,
-            },
-            .freq = 100000,
-        };
+    //     esp_video_init_sccb_config_t sccb_config = {
+    //         .init_sccb = true,
+    //         .i2c_config = {
+    //             .port = 1,
+    //             .scl_pin = CAM_PIN_SIOC,
+    //             .sda_pin = CAM_PIN_SIOD,
+    //         },
+    //         .freq = 100000,
+    //     };
 
-        esp_video_init_dvp_config_t dvp_config = {
-            .sccb_config = sccb_config,
-            .reset_pin = CAM_PIN_RESET,   // 实际由 XL9555 控制
-            .pwdn_pin = CAM_PIN_PWDN,     // 实际由 XL9555 控制
-            .dvp_pin = dvp_pin_config,
-            .xclk_freq = 20000000,
-        };
+    //     esp_video_init_dvp_config_t dvp_config = {
+    //         .sccb_config = sccb_config,
+    //         .reset_pin = CAM_PIN_RESET,   // 实际由 XL9555 控制
+    //         .pwdn_pin = CAM_PIN_PWDN,     // 实际由 XL9555 控制
+    //         .dvp_pin = dvp_pin_config,
+    //         .xclk_freq = 20000000,
+    //     };
 
-        esp_video_init_config_t video_config = {
-            .dvp = &dvp_config,
-        };
+    //     esp_video_init_config_t video_config = {
+    //         .dvp = &dvp_config,
+    //     };
 
-        camera_ = new Esp32Camera(video_config);
-    }
+    //     camera_ = new Esp32Camera(video_config);
+    // }
 
 public:
     atk_dnesp32s3() : boot_button_(BOOT_BUTTON_GPIO) {
@@ -188,7 +188,7 @@ public:
         InitializeSpi();
         InitializeSt7789Display();
         InitializeButtons();
-        InitializeCamera();
+        // InitializeCamera();
     }
 
     virtual Led* GetLed() override {
@@ -218,7 +218,7 @@ public:
     }
     
     virtual Camera* GetCamera() override {
-        return camera_;
+        return nullptr;
     }
 };
 
